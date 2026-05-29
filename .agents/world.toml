@@ -1,0 +1,67 @@
+# world.toml — 声明式项目描述
+# WorldSprout Spec v1.0 | 参考实现
+
+[world]
+name = "worldsprout"
+version = "0.1.0"
+description = "AI Agent 项目约定标准——参考实现。每个人都是一颗世界种子。"
+spec_version = "1.0"
+spec_role = "demo"          # "standard-only" | "demo" | "consumer"
+                            # demo = 本世界是 WorldSprout Spec 的示范实现
+
+[kernel]
+# 不可分割的最小集合——缺少任何部分则项目协作不成立
+manifest = "world.toml"
+readme = "README.md"
+rules = [
+    "rules/context-economy.md",
+    "rules/documentation.md",
+    "rules/skills.md",
+]
+references = [
+    "docs/references/agent-collaboration-metamodel.md",
+]
+workflows = ["workflows/pr-review.md"]
+
+[kernel.immutable_rules]
+world-hierarchy = true
+context-economy = true
+
+[fragments.python-engineering]
+version = "1.0.0"
+includes = [
+    "rules/python.md",
+    "scripts/check_python_compat.py",
+    "scripts/check_python_deprecations.py",
+]
+optional = true
+description = "Python 工程规范与兼容性检查"
+
+[capabilities]
+skills = "skills/"
+scripts = "scripts/"
+templates = "templates/"
+workflows = "workflows/"
+
+[memory]
+paths = [
+    "docs/references/",
+]
+portable = false
+versionable = false
+
+[routing]
+# 路由表的结构化定义（与 AGENTS.md §4 互为机器可读 / 人类可读双视图）
+context-economy = "rules/context-economy.md"
+documentation = "rules/documentation.md"
+python = "rules/python.md"
+data-flow = "rules/data-flow-ordering.md"
+skills = "rules/skills.md"
+collaboration = [
+    "docs/references/agent-collaboration-metamodel.md",
+    "roles/",
+    "teams/",
+]
+pr-review = "workflows/pr-review.md"
+spec-reference = "specs/worldsprout-spec-v1.0.md"
+governance = "GOVERNANCE.md"
